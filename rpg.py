@@ -18,6 +18,10 @@ title_counter = 0
 line_wait = 30
 wait_counter = 0
 
+# エンディング後の待機時間（180フレーム ≒ 約3秒）
+END_WAIT = 180
+end_counter = 0
+
 LINES = [
     "line1.png", "line2.png", "line3.png", "line4.png", "line5.png", "line6.png",
     "line7.png", "line8.png", "line9.png", "line10.png", "line11.png", "line12.png",
@@ -40,6 +44,20 @@ def show_line(line_filename):
         print("LINE LOAD ERROR:", e)
     char_width = 0
 
+# 最初からやり直すためのリセット関数
+def reset_game():
+    global is_start, show_text, char_width, current_line, mode
+    global title_counter, wait_counter, end_counter
+    
+    is_start = False
+    show_text = False
+    char_width = 0
+    current_line = 0
+    mode = "play"
+    title_counter = 0
+    wait_counter = 0
+    end_counter = 0
+
 def god(x, y):
     float_y = y + math.sin(frame * 0.08) * 3
     
@@ -52,10 +70,11 @@ def god(x, y):
 
 def update():
     global frame, is_start, show_text, char_width, current_line, mode
-    global title_counter, wait_counter
+    global title_counter, wait_counter, end_counter
 
     frame += 1
 
+    # タイトル画面待機
     if not is_start:
         title_counter += 1
         if title_counter >= TITLE_WAIT:
@@ -81,18 +100,21 @@ def update():
                 else:
                     mode = "end"
 
+    elif mode == "end":
+        # END画面で待機してタイトルに戻る
+        end_counter += 1
+        if end_counter >= END_WAIT:
+            reset_game()
+
 def draw():
-    # --- 点滅処理の追加 ---
     is_last_line = (mode == "play" and current_line == len(LINES) - 1)
     
-    # 最後のセリフのときは 6フレームごとに赤(8)と黒(0)を交互に切り替え
     if is_last_line and (frame // 6) % 2 == 1:
         bg_color = 8  # 赤
     else:
         bg_color = 0  # 黒
 
     pyxel.cls(bg_color)
-    # ----------------------
 
     if not is_start:
         pyxel.blt(40, 50, 0, 0, 0, 160, 120)
@@ -100,11 +122,7 @@ def draw():
         god(120, 60)
         if mode == "play" and show_text:
             draw_w = min(char_width, 240)
-            
-            # line16.png（文字画像）の透明色が黒(0)の場合、背景が赤になったときに
-            # 文字周りが不自然にならないよう、最後の引数で透明色を指定しています
             pyxel.blt(8, text_y, 1, 0, 0, draw_w, text_h, 0)
-            
         elif mode == "end":
             pyxel.text(100, 120, "THE END", 7)
 
