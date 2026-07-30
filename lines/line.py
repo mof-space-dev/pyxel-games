@@ -2,7 +2,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from PIL import Image, ImageDraw, ImageFont
 
-def create_text_image(text, filename="line14.png"):
+def create_text_image(text, filename="line5.png"):
     # 小さめフォントで Pyxel に収まるサイズ
     font = ImageFont.truetype("C:/Windows/Fonts/msgothic.ttc", 8)
 
@@ -24,6 +24,6 @@ def create_text_image(text, filename="line14.png"):
     print(f"Saved {filename} ({img_w}x{img_h})")
 
 # 例のセリフ
-text = "かみさま: そうぷにいけ                              "
+text = "わたし: あまりにも れじのこがかわいくて....                              "
 create_text_image(text)
 print("完了しました。")
