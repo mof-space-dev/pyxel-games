@@ -30,6 +30,7 @@ This repository contains five Pyxel retro display games.
 They are for nostalgic enjoyment and just watching.
 
 ## ゲーム一覧　Games
+- `trip2.py`   : STAR TRIP: Vectrex Edition ベクトレックス風、光るラインな3Dシューティング ディスプレイ
 - `trip.py`    : STAR TRIP 銀河系疑似な3Dシューテイング ディスプレイ
 - `pong.py`    : pong?です。シンプル＆コミカル！
 - `flowers.py`    : お花摘みゲームです。憧れのプリンセスへ
@@ -40,6 +41,7 @@ They are for nostalgic enjoyment and just watching.
 - `ballon.py` : バルーンゲーム スーパーカセットビジョン風
 - `space80.py` : クソゲー感漂うタイトル画面
 
+- `trip2.py`: A pseudo-3D shooter display with glowing Vectrex-style vector lines
 - `trip.py` : A pseudo-3D galactic shooter display
 - `pongs.py` : Simple and comical Pong!
 - `flowers.py` : Catch flowers and deliver them to your dream princess!
